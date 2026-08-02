@@ -1,29 +1,26 @@
- name : CI
+name: CI
 
- on: 
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
 
- push: 
-    branches : [main]
-    pull_request : [main]
+jobs:
+  build-and-release:
 
-    workflow_dispatch:
+    runs-on: ubuntu-latest
 
-    jobs:
+    steps:
 
-      build-and-release:
+      - name: Checkout repository
+        uses: actions/checkout@v3
 
-        runs-on: ubuntu-latest
+      - name: Run a one-line script
+        run: echo Hello, world!
 
-        steps:
-
-        -uses: actions/checkout@v3
-
-        -name: Run a one-line script
-
-          run: echo Hello, world!
-
-        - name: Run a multi-line script
-          run:  |
-              echo Add other actions to build,
-              echo test, and deploy your project.
-          
+      - name: Run a multi-line script
+        run: |
+          echo Add other actions to build,
+          echo test, and deploy your project.
